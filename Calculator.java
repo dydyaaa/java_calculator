@@ -86,18 +86,13 @@ public class Calculator {
     }
 
     private static double calculate(double firstOperand, char operation, double secondOperand) {
-        switch (operation) {
-            case '+':
-                return firstOperand + secondOperand;
-            case '-':
-                return firstOperand - secondOperand;
-            case '*':
-                return firstOperand * secondOperand;
-            case '/':
-                return firstOperand / secondOperand;
-            default:
-                throw new IllegalArgumentException("Неподдерживаемая операция: " + operation);
-        }
+        return switch (operation) {
+            case '+' -> firstOperand + secondOperand;
+            case '-' -> firstOperand - secondOperand;
+            case '*' -> firstOperand * secondOperand;
+            case '/' -> firstOperand / secondOperand;
+            default -> throw new IllegalArgumentException("Неподдерживаемая операция: " + operation);
+        };
     }
 
     private static boolean isClearCommand(String input) {

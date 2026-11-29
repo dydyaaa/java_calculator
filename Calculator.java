@@ -5,7 +5,7 @@ public class Calculator {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         double result = 0;
-        boolean hasResult = false; // true, если уже есть результат предыдущей операции
+        boolean hasResult = false;
 
         printHelp();
 
@@ -32,7 +32,7 @@ public class Calculator {
                 }
             }
 
-            System.out.print("Введите операцию (+, -, *, /) или команду (C — сброс, S — выход): ");
+            System.out.print("Введите операцию: ");
             String input = scanner.next();
 
             if (isExitCommand(input)) {
@@ -111,7 +111,7 @@ public class Calculator {
     private static void printHelp() {
         System.out.println("=== Консольный калькулятор ===");
         System.out.println("Операции: +, -, *, /");
-        System.out.println("Команды: C — сброс результата, S — выход (регистр не важен)");
+        System.out.println("Команды: C - сброс результата, S - выход (регистр не важен)");
         System.out.println("Результат операции становится первым операндом следующей.");
         System.out.println();
     }
